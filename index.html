@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LIFE / LOG">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LIFE / LOG — Your personal growth system</title>
+<style>
+:root{--bg:#0c120f;--panel:#141e18;--panel2:#1b2820;--line:#2b3b30;--text:#f1f5f0;--muted:#9aaa9e;--green:#a8e6b5;--lime:#d4f27b;--orange:#ffc58c;--red:#ff9b9b;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#233a2a 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 17px 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 18px}
+.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:800}.date{color:var(--muted);font-size:12px;margin-top:5px}
+h1{font-size:30px;line-height:1.08;margin:14px 0 7px;letter-spacing:-1px}h2{font-size:19px;margin:0 0 13px}h3{font-size:14px;margin:0 0 9px}
+p{color:var(--muted);line-height:1.5;margin:6px 0}
+.card{background:linear-gradient(145deg,#17231b,#121a15);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:13px 0}
+.hero{padding:20px;background:linear-gradient(135deg,#203b29,#17231b 68%);border-color:#45674c}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
+.score{font-size:48px;font-weight:850;letter-spacing:-2px;color:var(--lime)}.score small{font-size:15px;color:var(--muted);letter-spacing:0}
+.pill{font-size:11px;border:1px solid #52715a;color:var(--green);border-radius:99px;padding:6px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#1b2920;border-radius:15px;padding:13px}.metric strong{display:block;font-size:25px;margin-top:6px}.metric span{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#26352a;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101813f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 11px;min-width:60px}
+nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--lime)}
+.page{display:none}.page.active{display:block}
+.btn{border:0;border-radius:13px;background:var(--lime);color:#142016;font-weight:800;padding:12px 15px}.btn.secondary{background:#26372b;color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.full{width:100%}
+input,textarea,select{width:100%;background:#0e1711;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;outline:none}
+textarea{min-height:105px;resize:vertical}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}
+.range{display:flex;gap:7px}.range button{flex:1;border:1px solid var(--line);background:#0e1711;color:var(--muted);padding:10px 0;border-radius:10px}.range button.selected{background:#314b36;border-color:var(--green);color:white}
+.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #28372d}.habit:last-child{border:0}.check{width:27px;height:27px;border:1px solid #536b58;border-radius:9px;display:grid;place-items:center;background:#101812;color:var(--lime);flex-shrink:0}.check.done{background:#b6edbd;color:#102015;border:0}.habit .meta{flex:1}.habit small{display:block;color:var(--muted);margin-top:3px}
+textarea:focus,input:focus,select:focus{border-color:var(--green)}
+.tag{font-size:10px;color:#d5e7d7;background:#25382a;border-radius:99px;padding:5px 8px}
+.entry{padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}
+.barrow{display:grid;grid-template-columns:72px 1fr 35px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.bar{height:9px;border-radius:20px;background:#26352a;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.empty{border:1px dashed #405446;border-radius:15px;padding:20px;text-align:center;color:var(--muted)}
+.tip{border-left:3px solid var(--lime);padding:10px 12px;background:#1b2a20;border-radius:0 12px 12px 0;color:#dbe8dc;line-height:1.45}
+small{font-size:11px}
+
+.xp-track{height:10px;background:#26352a;border-radius:20px;overflow:hidden;margin:9px 0 5px}.xp-track i{display:block;height:100%;background:linear-gradient(90deg,#a8e6b5,#d4f27b)}
+.level-badge{display:inline-flex;align-items:center;gap:7px;background:#2b402e;border:1px solid #5d815e;color:#d4f27b;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:800}
+.xp-event{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.xp-event:last-child{border:0}
+.reminder-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.app{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">LIFE / LOG</div><div class="date" id="todayDate"></div></div><div class="pill">YOUR RESET · DAY <span id="dayCount">1</span></div></header>
+
+<section id="dashboard" class="page active">
+<h1>Build a life<br>you feel good in.</h1><p>Small actions. Honest check-ins. Real progress.</p>
+<div class="card hero">
+ <div class="row"><div><div class="tiny">TODAY'S LIFE SCORE</div><div class="score" id="lifeScore">—<small>/100</small></div></div><span class="pill" id="scoreLabel">Start with a check-in</span></div>
+ <div class="progress"><i id="scoreBar" style="width:0%"></i></div>
+ <p class="tiny" id="scoreHint">Your score reflects your consistency, not your worth.</p>
+ <button class="btn full" style="margin-top:12px" onclick="showPage('checkin')">Complete today's check-in →</button>
+</div>
+<div class="grid">
+ <div class="metric"><span>MOOD</span><strong id="moodMetric">—</strong><span>out of 10</span></div>
+ <div class="metric"><span>ENERGY</span><strong id="energyMetric">—</strong><span>out of 10</span></div>
+ <div class="metric"><span>HABITS</span><strong id="habitMetric">0/0</strong><span>completed today</span></div>
+ <div class="metric"><span>STREAK</span><strong id="streakMetric">0</strong><span>days checked in</span></div>
+</div>
+<div class="card"><div class="row"><h2>Today's habits</h2><button class="btn ghost" onclick="showPage('habits')">Manage</button></div><div id="dashHabits"></div></div>
+<div class="card"><h2>A little perspective</h2><div class="tip" id="dailyTip">You don't need to overhaul your life today. Choose one small action and follow through.</div></div>
+</section>
+
+<section id="checkin" class="page">
+<h1>Daily check-in</h1><p>Be honest, not harsh. This is information, not a test.</p>
+<div class="card">
+<label>How is your mood today? <b id="moodValue">5/10</b></label><input type="range" min="1" max="10" value="5" id="mood" oninput="moodValue.textContent=this.value+'/10'">
+<label>How is your energy? <b id="energyValue">5/10</b></label><input type="range" min="1" max="10" value="5" id="energy" oninput="energyValue.textContent=this.value+'/10'">
+<label>How stressed do you feel? <b id="stressValue">5/10</b></label><input type="range" min="1" max="10" value="5" id="stress" oninput="stressValue.textContent=this.value+'/10'">
+<label>How many hours did you sleep?</label><input type="number" min="0" max="24" step=".5" id="sleep" placeholder="e.g. 7.5">
+<label>Water today (glasses, approx.)</label><input type="number" min="0" max="30" id="water" placeholder="e.g. 8">
+<label>Exercise / movement</label><select id="movement"><option value="none">No planned exercise</option><option value="light">Light movement / walk</option><option value="moderate">Workout / active day</option><option value="high">Hard training / very active</option></select>
+<label>Social connection today</label><select id="social"><option value="low">Not much connection</option><option value="some">A little time with someone</option><option value="good">Good quality time / conversation</option></select>
+<label>Anything affecting how you feel?</label><textarea id="checkNote" placeholder="Work, relationships, something on your mind, or leave blank..."></textarea>
+<button class="btn full" onclick="saveCheckin()">Save today's check-in</button>
+</div>
+</section>
+
+<section id="habits" class="page">
+<h1>Your habits</h1><p>Choose a small number that genuinely matter. Missing a day is data, not failure.</p>
+<div class="card"><div class="row"><h2>Daily habits</h2><span class="tag" id="habitCount">0 habits</span></div><div id="habitList"></div>
+<label>Add a habit</label><div class="row"><input id="newHabit" placeholder="e.g. Read for 10 minutes"><button class="btn" onclick="addHabit()">Add</button></div>
+</div>
+<div class="card"><h2>Suggested starting habits</h2><p class="tiny">Add only the ones that feel useful.</p><div id="suggestions"></div></div>
+</section>
+
+<section id="journal" class="page">
+<h1>Journal</h1><p>A few honest sentences are enough. You can write more when you need to.</p>
+<div class="card">
+<div class="row"><h2 id="journalDate"></h2><span class="tag">PRIVATE ON THIS DEVICE</span></div>
+<label>What was one good moment today?</label><textarea id="goodMoment" placeholder="It doesn't have to be big..."></textarea>
+<label>What challenged me today?</label><textarea id="challenge" placeholder="What happened, and how did it affect you?"></textarea>
+<label>What is on my mind?</label><textarea id="mind" placeholder="Write freely. No one is grading this."></textarea>
+<label>What am I proud of?</label><textarea id="proud" placeholder="Something you did, tried, or handled..."></textarea>
+<label>One thing I want to do tomorrow</label><input id="tomorrow" placeholder="Make it small and specific">
+<button class="btn full" onclick="saveJournal()">Save journal entry</button>
+</div>
+<div class="card"><h2>Previous entries</h2><div id="journalHistory"></div></div>
+</section>
+
+<section id="goals" class="page">
+<h1>Goals & direction</h1><p>Give your effort somewhere meaningful to go.</p>
+<div class="card"><h2>Your goals</h2><div id="goalList"></div>
+<label>Add a goal</label><input id="goalName" placeholder="e.g. Build a consistent reading habit">
+<label>Why does this matter?</label><input id="goalWhy" placeholder="The reason you want to do this">
+<label>Target date (optional)</label><input type="date" id="goalDate">
+<button class="btn full" onclick="addGoal()">Add goal</button></div>
+<div class="card"><h2>XP & achievements</h2><p>Earn experience by showing up. XP rewards actions, not perfect moods or high scores.</p><div class="row"><div><div class="score" style="font-size:34px" id="goalXpTotal">0<small> XP</small></div><span class="tiny">TOTAL EXPERIENCE</span></div><span class="level-badge">LEVEL <span id="goalLevel">1</span></span></div><div id="xpHistory"></div></div>
+<div class="card"><h2>Reminders</h2><p>Choose gentle reminders for check-ins, journaling and your evening wind-down. iPhone browser reminders work while the app is open; dependable background alerts require native app support or a push-notification service.</p>
+<div class="reminder-row"><div><b>Daily check-in</b><small class="muted" style="display:block">A moment to notice how you're doing</small></div><input style="width:120px" type="time" id="checkReminder"></div>
+<div class="reminder-row"><div><b>Journal</b><small class="muted" style="display:block">Reflect on the day</small></div><input style="width:120px" type="time" id="journalReminder"></div>
+<div class="reminder-row"><div><b>Weekly review</b><small class="muted" style="display:block">Review your week and reset goals</small></div><input style="width:120px" type="time" id="weeklyReminder"></div>
+<label><checkbox id="remindersEnabled" checked={false} onChange={v=>toggleReminders(v)}>Enable reminders while LIFE / LOG is open</checkbox></label>
+<button class="btn secondary full" onclick="enableReminders()">Enable notifications</button><p class="tiny" id="reminderStatus">Notifications are off.</p>
+</div>
+<div class="card"><h2>Weekly reflection</h2><label>What went well?</label><textarea id="weekGood"></textarea><label>What would I like to change?</label><textarea id="weekChange"></textarea><label>My focus for next week</label><input id="weekFocus"><button class="btn full" onclick="saveWeekly()">Save weekly reflection</button></div>
+</section>
+
+<section id="insights" class="page">
+<h1>Your progress</h1><p>Look for patterns over time, not reasons to judge yourself.</p>
+<div class="grid">
+ <div class="metric"><span>CHECK-INS</span><strong id="totalDays">0</strong><span>days recorded</span></div>
+ <div class="metric"><span>AVG MOOD</span><strong id="avgMood">—</strong><span>out of 10</span></div>
+ <div class="metric"><span>AVG ENERGY</span><strong id="avgEnergy">—</strong><span>out of 10</span></div>
+ <div class="metric"><span>HABIT RATE</span><strong id="habitRate">—</strong><span>completed</span></div>
+</div>
+<div class="card"><h2>Recent mood</h2><div id="moodChart"></div></div>
+<div class="card"><h2>Personal observations</h2><div id="insightTips"></div></div>
+<div class="card"><h2>Data & privacy</h2><p>Your entries are stored in this browser on this device. There is no account, server, advertising or AI upload. Export a backup regularly, especially before changing phones or clearing Safari data.</p><div class="row"><button class="btn secondary" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="document.getElementById('importFile').click()">Import backup</button></div><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"><button class="btn ghost full" style="margin-top:10px" onclick="clearData()">Delete all my data</button></div>
+</section>
+</div>
+<nav>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><b>⌂</b>Home</button>
+<button data-page="checkin" onclick="showPage('checkin')"><b>◉</b>Check-in</button>
+<button data-page="habits" onclick="showPage('habits')"><b>✓</b>Habits</button>
+<button data-page="journal" onclick="showPage('journal')"><b>▤</b>Journal</button>
+<button data-page="insights" onclick="showPage('insights')"><b>↗</b>Insights</button>
+</nav>
+<script>
+const KEY='lifelog_v1';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dateLabel=()=>new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{start:today(),habits:[{id:1,name:'Move my body',active:true},{id:2,name:'Drink enough water',active:true},{id:3,name:'Journal for 5 minutes',active:true},{id:4,name:'Read for 10 minutes',active:true}],checks:{},journals:{},goals:[],weeks:{},xp:0,xpEvents:{},reminders:{check:'08:30',journal:'21:00',weekly:'18:00',enabled:false}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+data.xp=data.xp||0;data.xpEvents=data.xpEvents||{};data.reminders=data.reminders||{check:'08:30',journal:'21:00',weekly:'18:00',enabled:false};
+const levelInfo=()=>{let level=Math.floor(data.xp/100)+1,within=data.xp%100;let names=['Starter','Builder','Committed','Focused','Consistent','Driven','Resilient','Thriving','Elite','Legend'];return {level,within,name:names[Math.min(level-1,names.length-1)]}};
+function awardXP(key,amount,label){if(data.xpEvents[key])return;data.xpEvents[key]={amount,label,date:today()};data.xp+=amount;save()}
+function renderXP(){let l=levelInfo();['levelNum','goalLevel'].forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=l.level});let name=document.getElementById('levelName');if(name)name.textContent=l.name;let total=document.getElementById('xpTotal');if(total)total.textContent=data.xp+' XP';let gt=document.getElementById('goalXpTotal');if(gt)gt.innerHTML=data.xp+'<small> XP</small>';let bar=document.getElementById('xpBar');if(bar)bar.style.width=l.within+'%';let pr=document.getElementById('xpProgress');if(pr)pr.textContent=l.within+' / 100 XP to next level';let nx=document.getElementById('xpNext');if(nx)nx.textContent='Next: '+(['Builder','Committed','Focused','Consistent','Driven','Resilient','Thriving','Elite','Legend','Legend+'][Math.min(l.level-1,9)]);let hist=document.getElementById('xpHistory');if(hist){let ev=Object.entries(data.xpEvents).sort((a,b)=>b[1].date.localeCompare(a[1].date)).slice(0,12);hist.innerHTML=ev.length?ev.map(([k,v])=>`<div class="xp-event"><span>${esc(v.label)} <small class="muted">· ${v.date}</small></span><b style="color:var(--lime)">+${v.amount} XP</b></div>`).join(''):'<p class="muted">Your XP activity will appear here.</p>'}}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='journal')loadJournal();if(id==='insights')renderInsights();if(id==='habits')renderHabits();if(id==='goals')renderGoals();window.scrollTo(0,0)}
+function dayHabits(){return data.checks[today()]?.habits||{}}
+function toggleHabit(id){let c=data.checks[today()]||{habits:{}};c.habits=c.habits||{};c.habits[id]=!c.habits[id];data.checks[today()]=c;if(c.habits[id])awardXP('habit-'+today()+'-'+id,10,'Completed habit');save();renderAll()}
+function renderHabits(){let active=data.habits.filter(h=>h.active);habitCount.textContent=active.length+' habits';habitList.innerHTML=active.length?active.map(h=>`<div class="habit"><button class="check ${dayHabits()[h.id]?'done':''}" onclick="toggleHabit(${h.id})">${dayHabits()[h.id]?'✓':''}</button><div class="meta">${esc(h.name)}<small>${dayHabits()[h.id]?'Completed today':'Tap when completed'}</small></div><button class="btn ghost" onclick="removeHabit(${h.id})">×</button></div>`).join(''):'<div class="empty">Add one small habit to begin.</div>';dashHabits.innerHTML=active.map(h=>`<div class="habit"><button class="check ${dayHabits()[h.id]?'done':''}" onclick="toggleHabit(${h.id})">${dayHabits()[h.id]?'✓':''}</button><div class="meta">${esc(h.name)}</div></div>`).join('')||'<p>No habits yet. Add one in the Habits tab.</p>';habitMetric.textContent=active.filter(h=>dayHabits()[h.id]).length+'/'+active.length}
+function addHabit(){let v=newHabit.value.trim();if(!v)return;data.habits.push({id:Date.now(),name:v,active:true});newHabit.value='';save();renderHabits();renderAll()}
+function removeHabit(id){if(confirm('Remove this habit? Past records are kept.')){data.habits=data.habits.filter(h=>h.id!==id);save();renderHabits();renderAll()}}
+function addSuggestion(name){if(!data.habits.some(h=>h.name.toLowerCase()===name.toLowerCase()))data.habits.push({id:Date.now()+Math.random(),name,active:true});save();renderHabits();renderAll()}
+function saveCheckin(){let old=data.checks[today()]||{};data.checks[today()]={...old,mood:+mood.value,energy:+energy.value,stress:+stress.value,sleep:+sleep.value||0,water:+water.value||0,movement:movement.value,social:social.value,note:checkNote.value,habits:old.habits||{}};awardXP('checkin-'+today(),15,'Daily check-in');save();renderAll();alert('Check-in saved. Thanks for being honest with yourself.');showPage('dashboard')}
+function loadCheckin(){let c=data.checks[today()]||{};['mood','energy','stress','sleep','water','movement','social','checkNote'].forEach(id=>{let el=document.getElementById(id);if(c[id]!==undefined)el.value=c[id]});['mood','energy','stress'].forEach(id=>document.getElementById(id+'Value').textContent=(document.getElementById(id).value||5)+'/10')}
+function loadJournal(){journalDate.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});let j=data.journals[today()]||{};['goodMoment','challenge','mind','proud','tomorrow'].forEach(k=>document.getElementById(k).value=j[k]||'');journalHistory.innerHTML=Object.keys(data.journals).sort().reverse().filter(k=>k!==today()).slice(0,12).map(k=>{let j=data.journals[k];return `<div class="entry"><b>${k}</b><p>${esc(j.goodMoment||j.mind||j.challenge||'Reflection saved')}</p></div>`}).join('')||'<p class="muted">Your past entries will appear here.</p>'}
+function saveJournal(){data.journals[today()]={};['goodMoment','challenge','mind','proud','tomorrow'].forEach(k=>data.journals[today()][k]=document.getElementById(k).value);awardXP('journal-'+today(),15,'Journal entry');save();loadJournal();alert('Journal entry saved on this device.')}
+function addGoal(){let n=goalName.value.trim();if(!n)return;data.goals.push({id:Date.now(),name:n,why:goalWhy.value,date:goalDate.value,done:false});goalName.value='';goalWhy.value='';goalDate.value='';save();renderGoals()}
+function renderGoals(){loadReminderSettings();renderXP();goalList.innerHTML=data.goals.map(g=>`<div class="habit"><button class="check ${g.done?'done':''}" onclick="toggleGoal(${g.id})">${g.done?'✓':''}</button><div class="meta">${esc(g.name)}<small>${esc(g.why)} ${g.date?'· Target '+g.date:''}</small></div><button class="btn ghost" onclick="deleteGoal(${g.id})">×</button></div>`).join('')||'<p class="muted">No goals yet. Add one that matters to you.</p>'}
+function toggleGoal(id){let g=data.goals.find(x=>x.id===id);g.done=!g.done;if(g.done)awardXP('goal-'+id,25,'Completed goal');save();renderGoals();renderXP()}
+function deleteGoal(id){data.goals=data.goals.filter(x=>x.id!==id);save();renderGoals()}
+function saveWeekly(){let d=new Date();let key=d.getFullYear()+'-W'+Math.ceil((d.getDate()+new Date(d.getFullYear(),d.getMonth(),1).getDay())/7);data.weeks[key]={good:weekGood.value,change:weekChange.value,focus:weekFocus.value};save();alert('Weekly reflection saved.')}
+function scoreFor(c){if(!c)return 0;let vals=[c.mood||0,c.energy||0,11-(c.stress||5),Math.min((c.sleep||0)/8*10,10),Math.min((c.water||0)/8*10,10)];return Math.round(vals.reduce((a,b)=>a+b,0)/5*10)}
+function streak(){let n=0,d=new Date();while(true){let k=d.toLocaleDateString('en-CA');if(!data.checks[k])break;n++;d.setDate(d.getDate()-1)}return n}
+function renderInsights(){let cs=Object.values(data.checks),m=cs.filter(c=>c.mood),e=cs.filter(c=>c.energy);totalDays.textContent=cs.length;avgMood.textContent=m.length?(m.reduce((a,c)=>a+c.mood,0)/m.length).toFixed(1):'—';avgEnergy.textContent=e.length?(e.reduce((a,c)=>a+c.energy,0)/e.length).toFixed(1):'—';let done=0,total=0;Object.values(data.checks).forEach(c=>{data.habits.forEach(h=>{if(c.habits&&c.habits[h.id]!==undefined){total++;if(c.habits[h.id])done++}})});habitRate.textContent=total?Math.round(done/total*100)+'%':'—';
+let keys=Object.keys(data.checks).sort().slice(-7);moodChart.innerHTML=keys.length?keys.map(k=>`<div class="barrow"><span>${new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})}</span><div class="bar"><i style="width:${(data.checks[k].mood||0)*10}%"></i></div><b>${data.checks[k].mood||'—'}</b></div>`).join(''):'<div class="empty">Complete a few check-ins to see your mood trend.</div>';
+let tips=[];if(m.length>=4){let avg=m.reduce((a,c)=>a+c.mood,0)/m.length;tips.push(`Your recorded average mood is ${avg.toFixed(1)}/10. Compare this with your sleep, movement and notes over time.`)}if(cs.length>=3){let avgS=cs.reduce((a,c)=>a+(c.sleep||0),0)/cs.length;tips.push(`Your average recorded sleep is ${avgS.toFixed(1)} hours. Notice whether shorter nights tend to coincide with lower energy.`)}if(done&&total)tips.push(`You've completed ${Math.round(done/total*100)}% of the habit checkboxes you've recorded. Aim for consistency, not perfection.`);insightTips.innerHTML=tips.map(t=>`<div class="tip" style="margin:9px 0">${esc(t)}</div>`).join('')||'<p class="muted">Insights will become more useful after several days of honest tracking. Avoid drawing conclusions from tiny samples.</p>'}
+function renderAll(){let c=data.checks[today()];lifeScore.textContent=c?scoreFor(c):'—';scoreBar.style.width=(c?scoreFor(c):0)+'%';scoreLabel.textContent=c?(scoreFor(c)>=75?'Good momentum':scoreFor(c)>=50?'Keep building':'Take it gently'):'Start with a check-in';scoreHint.textContent='A personal snapshot from your check-in. Not a measure of your worth.';moodMetric.textContent=c?c.mood:'—';energyMetric.textContent=c?c.energy:'—';streakMetric.textContent=streak();let start=new Date(data.start+'T12:00:00');dayCount.textContent=Math.max(1,Math.floor((new Date()-start)/86400000)+1);renderHabits();loadCheckin();renderXP()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-log-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.checks||!d.habits)throw Error();data=d;save();renderAll();alert('Backup imported.')}catch{alert('That file does not look like a LIFE / LOG backup.')}};r.readAsText(f)}
+function clearData(){if(confirm('Permanently delete all LIFE / LOG data stored in this browser? Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);location.reload()}}
+
+function loadReminderSettings(){if(!data.reminders)return;checkReminder.value=data.reminders.check||'08:30';journalReminder.value=data.reminders.journal||'21:00';weeklyReminder.value=data.reminders.weekly||'18:00';remindersEnabled.checked=!!data.reminders.enabled}
+function persistReminderSettings(){data.reminders={check:checkReminder.value||'08:30',journal:journalReminder.value||'21:00',weekly:weeklyReminder.value||'18:00',enabled:remindersEnabled.checked};save()}
+async function enableReminders(){persistReminderSettings();if(!('Notification' in window)){reminderStatus.textContent='This browser does not support notifications.';return}let p=await Notification.requestPermission();if(p==='granted'){data.reminders.enabled=true;save();reminderStatus.textContent='Notifications enabled while LIFE / LOG is open. Keep the app open for scheduled reminders.';scheduleReminders()}else{data.reminders.enabled=false;save();reminderStatus.textContent='Notification permission was not granted. You can still use the in-app check-in.'}}
+let reminderTimer=null;
+function scheduleReminders(){if(reminderTimer)clearInterval(reminderTimer);if(!data.reminders.enabled||Notification.permission!=='granted')return;let last={};reminderTimer=setInterval(()=>{let now=new Date(),day=today(),hm=now.toTimeString().slice(0,5);[['check',data.reminders.check,'Daily check-in','Take a moment to check in with yourself.'],['journal',data.reminders.journal,'Journal reminder','Write a few lines about today.'],['weekly',data.reminders.weekly,'Weekly reflection','Take a few minutes to review your week.']].forEach(([key,time,title,body])=>{let due=key==='weekly'?now.getDay()===0: true;if(due&&hm===time&&last[key]!==day){new Notification(title,{body});last[key]=day}})},15000)}
+\ntodayDate.textContent=dateLabel();journalDate.textContent=dateLabel();suggestions.innerHTML=['Take a 10-minute walk','Read for 10 minutes','Stretch for 5 minutes','Write a journal entry','Message someone I care about','Go to bed at a consistent time'].map(x=>`<div class="habit"><div class="meta">${x}</div><button class="btn ghost" onclick="addSuggestion('${x}')">Add</button></div>`).join('');
+renderAll();loadJournal();loadReminderSettings();['checkReminder','journalReminder','weeklyReminder'].forEach(id=>document.getElementById(id).addEventListener('change',persistReminderSettings));remindersEnabled.addEventListener('change',()=>{persistReminderSettings();scheduleReminders()});scheduleReminders();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

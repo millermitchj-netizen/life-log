@@ -1,0 +1,9 @@
+{
+  "name": "LIFE / LOG \u2014 Personal Growth System",
+  "short_name": "LIFE / LOG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c120f",
+  "theme_color": "#101713",
+  "description": "A private, local-first journal, mood and habit tracker."
+}
